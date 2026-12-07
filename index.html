@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen live to Ots-FM from Legazpi City, Bicol Region. Rock, dance, and all-around hits.">
+  <title>Ots-FM | Your sound, your station!</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      color: #f3f7ff;
+      background: #080d1a;
+      --accent: #62d5fc;
+      --muted: #b0bdd4;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    header, footer, nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header {
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 850;
+      letter-spacing: -.05em;
+      white-space: nowrap;
+    }
+
+    .brand span, .eyebrow { color: var(--accent); }
+    .signal { margin-right: 4px; }
+
+    nav {
+      gap: clamp(.8rem, 3vw, 2rem);
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .listen {
+      padding: .6rem .9rem;
+      border: 1px solid #3a526b;
+      border-radius: 8px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, #080e22f5, #080e2299 48%, #080e2212),
+        linear-gradient(0deg, #080d1a, transparent 35%),
+        url("https://ots-fm.violetcricket128.chatgpt.site/mayon.webp") 57% center / cover,
+        #14234a;
+      border-block: 1px solid #283651;
+    }
+
+    .hero-content { padding-block: clamp(3.5rem, 9vw, 8rem); }
+
+    .eyebrow {
+      font-size: .875rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      margin: 0 0 .85rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8.7vw, 7.1rem);
+      letter-spacing: -.075em;
+      line-height: .96;
+      margin: 0;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      list-style: none;
+      padding: 0;
+      margin: 1.7rem 0 2rem;
+    }
+
+    .genres li {
+      padding: .32rem .68rem;
+      border: 1px solid #496481;
+      background: #101c35ba;
+      border-radius: 100px;
+      font-size: .9rem;
+    }
+
+    .player {
+      display: grid;
+      align-items: center;
+      grid-template-columns: auto 1fr auto;
+      gap: 1rem;
+      width: min(100%, 510px);
+      padding: 1rem;
+      background: #101a2ded;
+      border: 1px solid #416781;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px #0004;
+    }
+
+    .player button {
+      border: 0;
+      width: 3.3rem;
+      height: 3.3rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #061629;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .player button:hover { background: #a1ebff; }
+    .player strong { font-size: 1.12rem; }
+
+    .player p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin: .25rem 0 0;
+    }
+
+    .volume {
+      display: grid;
+      gap: .2rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    .volume input {
+      width: 100px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      align-items: start;
+      gap: 2rem;
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .about h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -.045em;
+    }
+
+    .about > p {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 1.3rem;
+      border-top: 1px solid #283651;
+      gap: 1rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: calc(100% - 32px); }
+      .about { grid-template-columns: 1fr; gap: 1rem; }
+      .hero { background-position: 65% center; }
+      .player { gap: .65rem; padding: .75rem; }
+      .volume input { width: 66px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <a class="brand" href="#home">
+      <span class="signal" aria-hidden="true">◉</span> Ots<span>-FM</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#station">About</a>
+      <a class="listen" href="#player">Listen live</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="shell hero-content">
+        <p class="eyebrow">LEGAZPI CITY · BICOL REGION</p>
+        <h1>Your sound,<br><em>your station!</em></h1>
+
+        <ul class="genres" aria-label="Genres">
+          <li>Rock</li>
+          <li>Dance</li>
+          <li>All-around Hits</li>
+        </ul>
+
+        <section class="player" id="player" aria-label="Ots-FM live player">
+          <button id="play" type="button" aria-label="Play Ots-FM">
+            <span aria-hidden="true">▶</span>
+          </button>
+
+          <div>
+            <strong>Ots-FM Live</strong>
+            <p id="status" role="status">Press play to tune in</p>
+          </div>
+
+          <div class="volume">
+            <label for="volume">Volume</label>
+            <input id="volume" type="range" min="0" max="100" value="80">
+          </div>
+
+          <audio
+            id="stream"
+            preload="none"
+            src="https://maikuserver.devcoderz.site/stream/2/"
+          ></audio>
+        </section>
+
+        <noscript>
+          <p><a href="https://maikuserver.devcoderz.site/stream/2/">Open the live stream</a></p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="shell about" id="station">
+      <div>
+        <p class="eyebrow">THE STATION</p>
+        <h2>About Ots-FM</h2>
+      </div>
+      <p>
+        Broadcasting from Legazpi City, Bicol Region, we bring you a wide variety
+        of hits to keep you entertained anytime, anywhere. From today's chart-toppers
+        to timeless favorites, we deliver great music, good vibes, and nonstop entertainment.
+      </p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>Ots-FM</span>
+    <span>Legazpi City, Bicol Region</span>
+  </footer>
+
+  <script>
+    const audio = document.querySelector("#stream");
+    const button = document.querySelector("#play");
+    const playerStatus = document.querySelector("#status");
+    const volume = document.querySelector("#volume");
+    const streamUrl = audio.getAttribute("src");
+
+    let listening = false;
+    let attempt = 0;
+
+    function show(message, active = false) {
+      playerStatus.textContent = message;
+      button.firstElementChild.textContent = active ? "■" : "▶";
+      button.setAttribute("aria-label", active ? "Stop Ots-FM" : "Play Ots-FM");
+    }
+
+    function stop(message) {
+      listening = false;
+      attempt += 1;
+      audio.removeAttribute("src");
+      audio.load();
+      show(message);
+    }
+
+    function updateVolume() {
+      const level = Number(volume.value) / 100;
+      audio.volume = level;
+      audio.muted = level === 0;
+    }
+
+    updateVolume();
+    volume.addEventListener("input", updateVolume);
+
+    button.addEventListener("click", async () => {
+      if (listening) {
+        stop("Press play to tune in");
+        return;
+      }
+
+      listening = true;
+      const currentAttempt = ++attempt;
+      show("Connecting…", true);
+      audio.src = streamUrl;
+
+      try {
+        await audio.play();
+      } catch {
+        if (currentAttempt === attempt) {
+          stop("Stream unavailable. Press play to retry.");
+        }
+      }
+    });
+
+    audio.addEventListener("playing", () => {
+      if (listening) show("Playing live", true);
+    });
+
+    audio.addEventListener("waiting", () => {
+      if (listening) show("Buffering…", true);
+    });
+
+    audio.addEventListener("error", () => {
+      if (listening) stop("Stream unavailable. Press play to retry.");
+    });
+
+    audio.addEventListener("ended", () => {
+      if (listening) stop("Stream ended. Press play to reconnect.");
+    });
+  </script>
+</body>
+</html>
